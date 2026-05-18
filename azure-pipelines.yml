@@ -1,0 +1,19 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+# pool specifies agent pool
+
+trigger:
+- main
+
+pool:
+  name: default
+
+steps:
+- task: AzureContainerApps@1
+  inputs:
+    azureSubscription: 'Azure subscription 1(8573d153-cf2e-4fb5-b11b-df64e8af5221)'
+    imageToDeploy: 'acraz2003rg1.azurecr.io/aspnetcorecontainer:latest'
+    containerAppName: 'aca-az2003'
+    resourceGroup: 'RG1'
